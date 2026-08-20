@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #F8F6F2;
+  --color-foreground: #171717;
+  --color-accent: #BFA16A;
+  --color-accent-foreground: #F8F6F2;
+  --color-card: #ffffff;
+  --color-card-foreground: #171717;
+  --color-border: #333333;
+  --color-muted: #6b7280;
+  --color-muted-foreground: #9ca3af;
+
+  --animate-fade-in-up: fadeInUp 0.8s ease-out forwards;
+  --animate-slow-zoom: slowZoom 20s linear infinite alternate;
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slowZoom {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+  }
+
+  @keyframes slideShine {
+    0% { transform: translateX(-100%); }
+    100% { transform: translateX(300%); }
+  }
+  --animate-slide-shine: slideShine 4s linear infinite;
+}
+
+:root {
+  --background: #F8F6F2;
+  --foreground: #171717;
+}
+
+body {
+  color: var(--foreground);
+  background: var(--background);
+  font-family: var(--font-inter), sans-serif;
+}
+
+h1, h2, h3, h4, h5, h6, button, select, input {
+  font-family: var(--font-jakarta), sans-serif;
+}
+
+@utility gold-gradient {
+  background: linear-gradient(135deg, #BFA16A 0%, #E6D5B3 50%, #BFA16A 100%);
+}
+
+@utility gold-text-gradient {
+  background: linear-gradient(135deg, #BFA16A 0%, #E6D5B3 50%, #BFA16A 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+@utility glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+@utility btn-gold {
+  background-color: #BFA16A;
+  color: #F8F6F2;
+  font-weight: 600;
+  padding: 0.5rem 1.5rem;
+  border-radius: 0.125rem;
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+  &:hover {
+    background-color: #d4bd94;
+  }
+  &:active {
+    transform: scale(0.95);
+  }
+}
+
+@utility btn-outline {
+  border: 1px solid rgba(0, 0, 0, 0.2);
+  color: #171717;
+  font-weight: 500;
+  padding: 0.5rem 1.5rem;
+  border-radius: 0.125rem;
+  transition-property: all;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+  &:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+  }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: #1f2937;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #BFA16A;
+}
